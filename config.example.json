@@ -1,0 +1,13 @@
+{
+  "tls_warn_days": 30,
+  "domains": [
+    "example.com"
+  ],
+  "urls": [
+    "https://example.com"
+  ],
+  "local_repos": [
+    "."
+  ],
+  "s3_buckets": []
+}

@@ -1,0 +1,38 @@
+name: ExposureWatch Weekly Scan
+
+on:
+  schedule:
+    # Runs every Monday at 08:00 UTC
+    - cron: "0 8 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exposure-watch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install optional pip-audit
+        run: pip install pip-audit
+
+      - name: Run ExposureWatch
+        run: |
+          python src/exposure_watch.py \
+            --config config.example.json \
+            --baseline baseline.json \
+            --output reports/weekly_report.md
+
+      - name: Upload Weekly Report
+        uses: actions/upload-artifact@v4
+        with:
+          name: exposure-watch-report
+          path: reports/weekly_report.md

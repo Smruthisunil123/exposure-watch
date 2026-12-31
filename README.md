@@ -52,12 +52,4 @@ Security monitors fail when they send the same noisy alert every week. ExposureW
 
 [`.github/workflows/weekly-watch.yml`](.github/workflows/weekly-watch.yml) runs every Monday at `08:00 UTC` (and supports manual `workflow_dispatch`), executes `exposure_watch.py`, and uploads the generated Markdown report as a workflow artifact.
 
----
 
-## Pre-Resume Checklist
-- [ ] Replace `config.example.json` targets with your own domain, your own GitHub repo, and/or your own cloud account.
-- [ ] Run the script on your own assets and verify the weekly GitHub Action succeeds.
-- [ ] Commit your own sanitized report (never commit real secrets or private tokens).
-
-**Resume Line Template:**
-> Built a scheduled monitor that checks certificate expiry, security headers, exposed secrets and vulnerable dependencies across my own assets, with a weekly alert report.
